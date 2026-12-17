@@ -215,6 +215,16 @@
           </div>
 
           <div class="profile-socials" id="profileSocials" aria-label="Social and Contact Channels"></div>
+
+          <button type="button" class="profile-share-btn" id="openQrModalBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6v-3" />
+            </svg>
+            <span>Share Portfolio &amp; QR Code</span>
+          </button>
         </div>
       </aside>
 
@@ -241,6 +251,14 @@
 
           <!-- Signature Dual Core Pillar Bento Cards -->
           <div class="pillars-grid" id="pillarsGrid"></div>
+
+          <!-- Trusted By Brands & National Newsrooms Marquee -->
+          <div class="trust-marquee reveal" aria-label="Brands and Newsrooms Worked With">
+            <span class="trust-marquee__label">EXPERIENCE &amp; CREDITS ACROSS</span>
+            <div class="trust-marquee__viewport">
+              <div class="trust-marquee__track" id="trustMarqueeTrack"></div>
+            </div>
+          </div>
 
           <!-- Intro & Featured Reel Spotlight Strip -->
           <div class="intro-spotlight reveal">
@@ -503,6 +521,15 @@
           </div>
 
           <div class="experience-list" id="experienceList"></div>
+
+          <!-- Collaborator & Campaign Endorsements -->
+          <div class="testimonials-block reveal">
+            <div class="testimonials-block__head">
+              <span class="global-map-eyebrow">COLLABORATOR &amp; TEAM HIGHLIGHTS</span>
+              <h3 class="testimonials-block__title">Trusted Across Newsrooms &amp; International Growth Teams</h3>
+            </div>
+            <div class="testimonials-grid" id="testimonialsGrid"></div>
+          </div>
         </section>
 
         <!-- SECTION 6: PREMIUM TOOLS & CREATIVE STACK -->
@@ -540,7 +567,7 @@
           <div class="education-list" id="educationList"></div>
         </section>
 
-        <!-- SECTION 8: ROI ESTIMATOR, CONTACT & FOOTER -->
+        <!-- SECTION 8: SERVICES, ROI ESTIMATOR, CONTACT & FOOTER -->
         <section class="section contact-section" id="contact">
           <div class="section-header reveal">
             <h2 class="section-heading">
@@ -548,9 +575,12 @@
               <span class="section-heading__bottom">TOGETHER</span>
             </h2>
             <p class="section-intro">
-              Estimate your campaign reach below, or drop your brief directly for video editing, paid social growth, or full-stack social media management.
+              Pick a retainer package, estimate your campaign reach, or send a direct brief—submissions go straight to Azman's inbox.
             </p>
           </div>
+
+          <!-- Services & Retainer Packages -->
+          <div class="services-grid reveal" id="servicesGrid"></div>
 
           <!-- Interactive Campaign ROI & Reach Estimator -->
           <div class="roi-card reveal" id="roiEstimatorCard">
@@ -700,12 +730,23 @@
               <span class="footer-monogram">AN</span>
               <span>&copy; <span id="currentYear">2026</span> Azman Sikander Khan Niazi. Built for performance &amp; storytelling.</span>
             </div>
-            <a href="#home" class="back-to-top" aria-label="Back to top">
-              <span>Top</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 19V5M5 12l7-7 7 7" />
-              </svg>
-            </a>
+            <div class="site-footer__right">
+              <button type="button" class="back-to-top" id="footerShareBtn" aria-label="Share Portfolio QR Code">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6v-3" />
+                </svg>
+                <span>Share / QR</span>
+              </button>
+              <a href="#home" class="back-to-top" aria-label="Back to top">
+                <span>Top</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+              </a>
+            </div>
           </footer>
         </section>
       </main>

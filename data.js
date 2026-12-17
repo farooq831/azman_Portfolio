@@ -20,7 +20,10 @@ window.PORTFOLIO_DATA = {
     phoneHref: "+923122800200",
     whatsappHref:
       "https://wa.me/923122800200?text=Hi%20Azman%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!",
-    formEndpoint: "",
+    portfolioUrl: "https://farooq831.github.io/azman_Portfolio/",
+    qrImage: "assets/portfolio-qr.svg",
+    // Silent in-browser form delivery via FormSubmit (no API key needed; Azman confirms once via email on first submission).
+    formEndpoint: "https://formsubmit.co/ajax/azman.niazi@gmail.com",
     cvUrl: "assets/Azman-Sikander-Khan-Niazi-CV.pdf",
     socials: [
       {
@@ -89,6 +92,92 @@ window.PORTFOLIO_DATA = {
       },
     ],
   },
+
+  // Brand & Newsroom Trust Marquee + Collaborator Highlights
+  trustBrands: [
+    { name: "New Dawn Innovations", tag: "35+ Countries · Marketing Exec" },
+    { name: "SKANS School System", tag: "Marketing Officer · Video & Ads" },
+    { name: "HUM News", tag: "National Newsroom · Digital Reels" },
+    { name: "PTV World", tag: "Current Affairs · Broadcast" },
+    { name: "Pakistan Observer", tag: "Digital & App Media" },
+    { name: "SZABIST Islamabad", tag: "B.S. Media Sciences" },
+  ],
+
+  testimonials: [
+    {
+      quote:
+        "Azman bridges creative production and performance marketing seamlessly—taking a campaign from script and shoot straight into high-converting Meta Ads.",
+      author: "Institutional Campaign Collaboration",
+      role: "Marketing & Admissions Growth · SKANS School",
+      badge: "Video + Paid Ads",
+    },
+    {
+      quote:
+        "Fast newsroom turnaround with sharp editorial instincts. Consistently delivered clean short-form reels and breaking digital updates under live deadlines.",
+      author: "Digital Newsroom Desk",
+      role: "Broadcast & Digital Media · HUM News / PTV",
+      badge: "Newsroom Speed",
+    },
+    {
+      quote:
+        "Reliable across 35+ international markets—balancing influencer outreach, Meta Ads testing, YouTube SEO, and email segmentation in one workflow.",
+      author: "Global Growth Team",
+      role: "International Campaigns · New Dawn Innovations",
+      badge: "35+ Countries",
+    },
+  ],
+
+  // Clear Service & Retainer Packages for Clients
+  services: [
+    {
+      id: "svc-reels",
+      title: "Short-Form Video & Reels Retainer",
+      tag: "Most Popular",
+      accent: "coral",
+      summary:
+        "End-to-end vertical video production engineered for hook retention, shares, and brand authority on Instagram, TikTok, and YouTube Shorts.",
+      deliverables: [
+        "Scripting, 3-second hook ideation & storyboarding",
+        "Premiere Pro, CapCut & DaVinci Resolve color grading",
+        "Kinetic captions, sound design & 9:16 + 16:9 exports",
+      ],
+      inquiryType: "Freelance / Video & UGC",
+      briefPrefill:
+        "Hi Azman, I'm interested in your Short-Form Video & Reels Retainer. Here's a quick overview of my brand and monthly reel volume:",
+    },
+    {
+      id: "svc-ads",
+      title: "Paid Social & Google Ads Growth",
+      tag: "ROI Focused",
+      accent: "lime",
+      summary:
+        "Full-funnel Meta Ads Manager & Google Ads campaigns pairing scroll-stopping video creatives with disciplined audience & budget optimization.",
+      deliverables: [
+        "Meta Business Suite & Google Ads campaign setup",
+        "Creative A/B testing (hooks, formats & CTAs)",
+        "Weekly reach, CPL, CTR & ROAS optimization",
+      ],
+      inquiryType: "Paid Ads & Growth",
+      briefPrefill:
+        "Hi Azman, I'd like to book your Paid Social & Google Ads Growth package. My target market and monthly ad budget are:",
+    },
+    {
+      id: "svc-smm",
+      title: "Full-Stack Social Media Management",
+      tag: "All-in-One",
+      accent: "neutral",
+      summary:
+        "Complete multi-platform brand presence—content calendars, Canva/Illustrator visuals, YouTube SEO, influencer outreach, and email marketing.",
+      deliverables: [
+        "Instagram, Facebook, LinkedIn & YouTube management",
+        "YouTube SEO titles, descriptions & CTR thumbnails",
+        "Influencer outreach & segmented email campaigns",
+      ],
+      inquiryType: "Social Media Management",
+      briefPrefill:
+        "Hi Azman, I'm looking for Full-Stack Social Media Management for my brand. Here are our active channels and goals:",
+    },
+  ],
 
   // Real Instagram & Meta Insights Achievement Proof Cards
   achievements: [

@@ -870,12 +870,19 @@
           const res = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name, email, inquiryType, message }),
+            body: JSON.stringify({
+              name,
+              email,
+              inquiryType,
+              message,
+              _subject: `[Portfolio · ${inquiryType}] New message from ${name}`,
+            }),
           });
-          if (res.ok) {
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.success !== "false") {
             form.reset();
             if (statusEl) {
-              statusEl.textContent = "Message sent successfully! Azman will reply shortly.";
+              statusEl.textContent = "Message sent directly to Azman's inbox! He will reply shortly.";
               statusEl.className = "form-note is-success";
             }
             showToast("Message sent to Azman!");
@@ -904,6 +911,125 @@
       statusEl.className = "form-note is-success";
     }
     showToast("Email draft opened for Azman!");
+  }
+
+  /* ========================================================================
+     TRUST MARQUEE, TESTIMONIALS, SERVICES & QR SHARE MODAL
+     ======================================================================== */
+  function renderTrustAndTestimonials() {
+    const track = document.getElementById("trustMarqueeTrack");
+    if (track && Array.isArray(DATA.trustBrands)) {
+      const itemsHtml = DATA.trustBrands
+        .map(
+          (b) => `
+          <div class="trust-pill">
+            <span class="trust-pill__name">${escapeHtml(b.name)}</span>
+            <span class="trust-pill__tag">${escapeHtml(b.tag)}</span>
+          </div>
+        `
+        )
+        .join("");
+      // Duplicate once for seamless infinite loop
+      track.innerHTML = itemsHtml + itemsHtml;
+    }
+
+    const tGrid = document.getElementById("testimonialsGrid");
+    if (tGrid && Array.isArray(DATA.testimonials)) {
+      tGrid.innerHTML = DATA.testimonials
+        .map(
+          (t) => `
+          <article class="testimonial-card">
+            <div>
+              <span class="testimonial-badge">${escapeHtml(t.badge)}</span>
+              <p class="testimonial-quote" style="margin-top:10px;">&ldquo;${escapeHtml(t.quote)}&rdquo;</p>
+            </div>
+            <div class="testimonial-author">
+              <strong>${escapeHtml(t.author)}</strong>
+              <span>${escapeHtml(t.role)}</span>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+  }
+
+  function renderServices() {
+    const grid = document.getElementById("servicesGrid");
+    if (!grid || !Array.isArray(DATA.services)) return;
+
+    grid.innerHTML = DATA.services
+      .map(
+        (svc) => `
+        <article class="service-card service-card--${escapeHtml(svc.accent)}">
+          <span class="service-tag">${escapeHtml(svc.tag)}</span>
+          <h3 class="service-title">${escapeHtml(svc.title)}</h3>
+          <p class="service-summary">${escapeHtml(svc.summary)}</p>
+          <ul class="service-list">
+            ${svc.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}
+          </ul>
+          <button type="button" class="btn btn--coral btn--full" data-book-service="${escapeHtml(svc.id)}" style="padding:10px 14px; font-size:0.8rem;">
+            <span>Book This Package</span>
+            ${ARROW_UP_RIGHT}
+          </button>
+        </article>
+      `
+      )
+      .join("");
+
+    grid.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-book-service]");
+      if (!btn) return;
+      const svc = DATA.services.find((s) => s.id === btn.getAttribute("data-book-service"));
+      if (svc) prefillContactBrief(svc.inquiryType, svc.briefPrefill);
+    });
+  }
+
+  function openQrModal() {
+    const url = DATA.profile.portfolioUrl || window.location.href;
+    const qrSrc = DATA.profile.qrImage || "assets/portfolio-qr.svg";
+    activeLightbox = null;
+    openModal(`
+      <div class="qr-modal-box">
+        <div class="modal-eyebrow" style="margin-bottom:0;">SHARE PORTFOLIO</div>
+        <h3 class="modal-title" id="modalTitle" style="padding-right:0; margin-bottom:0;">Scan or Copy Azman's Portfolio</h3>
+        <div class="qr-frame">
+          <img src="${escapeHtml(qrSrc)}" alt="QR Code for ${escapeHtml(url)}" width="210" height="210" />
+        </div>
+        <div class="qr-url-pill">${escapeHtml(url)}</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn btn--coral" data-copy="${escapeHtml(url)}" data-copy-label="Portfolio Link">
+            <span>Copy Live Link</span>
+          </button>
+          <button type="button" class="btn btn--ghost-light" id="nativeShareBtn">
+            <span>Share via Device</span>
+          </button>
+        </div>
+      </div>
+    `);
+
+    const nativeBtn = document.getElementById("nativeShareBtn");
+    if (nativeBtn) {
+      nativeBtn.addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Azman Niazi — Digital Marketing & Video Editing Portfolio",
+              text: "Check out Azman Niazi's video editing, paid ads & social media portfolio:",
+              url,
+            });
+          } catch (_) {}
+        } else {
+          showToast("Copied link — ready to paste & share!");
+          if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).catch(() => {});
+        }
+      });
+    }
+  }
+
+  function setupQrTriggers() {
+    document.getElementById("openQrModalBtn")?.addEventListener("click", openQrModal);
+    document.getElementById("footerShareBtn")?.addEventListener("click", openQrModal);
   }
 
   /* ========================================================================
@@ -1275,6 +1401,7 @@
   function init() {
     renderProfile();
     renderHero();
+    renderTrustAndTestimonials();
     renderAchievements();
     renderVideos("all");
     setupVideoInteractions();
@@ -1284,6 +1411,8 @@
     renderTools("all");
     setupToolsFilters();
     renderEducation();
+    renderServices();
+    setupQrTriggers();
     setupLiveClock();
     setupGlobalMap();
     setupColorGrader();
