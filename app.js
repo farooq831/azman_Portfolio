@@ -133,6 +133,31 @@
       else if (event.key === "ArrowLeft") navigateLightbox(-1);
       else if (event.key === "ArrowRight") navigateLightbox(1);
     });
+
+    // Mobile Swipe Left / Right inside Cinema Video & Lightbox Modal
+    let touchStartX = 0;
+    let touchStartY = 0;
+    modal.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    modal.addEventListener(
+      "touchend",
+      (e) => {
+        if (!activeLightbox || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          navigateLightbox(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
   }
 
   /* ========================================================================
@@ -341,8 +366,9 @@
     grid.innerHTML = currentVideoList
       .map(
         (v, idx) => `
-        <button type="button" class="video-card" data-video-idx="${idx}">
+        <button type="button" class="video-card" data-video-idx="${idx}" data-video-src="${escapeHtml(v.videoUrl)}">
           <img class="video-card__poster" src="${escapeHtml(v.posterUrl)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+          <video class="video-card__preview" muted loop playsinline preload="none" aria-hidden="true"></video>
           <div class="video-card__scrim" aria-hidden="true"></div>
           <div class="video-card__top">
             <span class="video-badge ${v.featured ? "video-badge--featured" : ""}">${escapeHtml(v.badge)}</span>
@@ -352,6 +378,7 @@
           <div class="video-card__bottom">
             <span class="video-card__client">${escapeHtml(v.client)}</span>
             <span class="video-card__title">${escapeHtml(v.title)}</span>
+            <span class="video-card__sound-hint">PREVIEW · CLICK FOR SOUND</span>
           </div>
         </button>
       `
@@ -390,14 +417,21 @@
         preload="metadata"
       ></video>
       <p class="modal-desc">${escapeHtml(v.description)}</p>
-      <div class="exp-tags">
-        ${v.tools.map((t) => `<span class="exp-tag">${escapeHtml(t)}</span>`).join("")}
+      <div class="modal-cta-bar" style="margin-top:16px;">
+        <div class="exp-tags">
+          ${v.tools.map((t) => `<span class="exp-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+        <button type="button" class="btn btn--coral" data-request-reel-title="${escapeHtml(v.title)}" style="padding:10px 16px; font-size:0.8rem;">
+          <span>Want a Reel Like This?</span>
+          ${ARROW_UP_RIGHT}
+        </button>
       </div>
       <div class="modal-nav-row">
         <button type="button" class="modal-nav-btn" data-lb-prev>&larr; Prev Reel</button>
         <span class="modal-counter">${index + 1} / ${list.length}</span>
         <button type="button" class="modal-nav-btn" data-lb-next>Next Reel &rarr;</button>
       </div>
+      <p class="modal-swipe-hint">Tip: Use &larr; / &rarr; keys or swipe left/right to browse all ${list.length} reels</p>
     `,
       true
     );
@@ -421,7 +455,43 @@
         const idx = Number(card.getAttribute("data-video-idx"));
         openVideoModal(currentVideoList, idx);
       });
+
+      // Desktop Hover-to-Preview Silent Motion Loop
+      const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (supportsHover) {
+        let hoverTimer = null;
+        grid.addEventListener("pointerenter", (event) => {
+          const card = event.target.closest(".video-card");
+          if (!card || card.contains(event.relatedTarget)) return;
+          const preview = card.querySelector(".video-card__preview");
+          const src = card.getAttribute("data-video-src");
+          if (!preview || !src) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => {
+            if (!preview.getAttribute("src")) preview.setAttribute("src", src);
+            preview.play().then(() => card.classList.add("is-previewing")).catch(() => {});
+          }, 120);
+        }, true);
+
+        grid.addEventListener("pointerleave", (event) => {
+          const card = event.target.closest(".video-card");
+          if (!card || card.contains(event.relatedTarget)) return;
+          clearTimeout(hoverTimer);
+          card.classList.remove("is-previewing");
+          const preview = card.querySelector(".video-card__preview");
+          if (preview) preview.pause();
+        }, true);
+      }
     }
+
+    // "Want a Reel Like This?" pre-fills Contact form & scrolls cleanly
+    document.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-request-reel-title]");
+      if (!btn) return;
+      const title = btn.getAttribute("data-request-reel-title");
+      closeModal();
+      prefillContactBrief("Freelance / Video & UGC", `Hi Azman, I loved your "${title}" reel and would like to create a similar video style for my brand. Here are my details:`);
+    });
   }
 
   /* ========================================================================
@@ -837,6 +907,266 @@
   }
 
   /* ========================================================================
+     6 PRO STUDIO FEATURES: LIVE CLOCK, GLOBAL MAP, COLOR GRADER, ROI ESTIMATOR
+     ======================================================================== */
+  function setupLiveClock() {
+    const clockEl = document.getElementById("livePktClock");
+    if (!clockEl) return;
+    function update() {
+      try {
+        const timeStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Karachi",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        }).format(new Date());
+        clockEl.textContent = `${timeStr} PKT`;
+      } catch (_) {
+        clockEl.textContent = "PKT";
+      }
+    }
+    update();
+    setInterval(update, 30000);
+  }
+
+  const GLOBAL_REGIONS = {
+    hq: {
+      title: "Pakistan Creative HQ · Rawalpindi & Islamabad",
+      desc: "Full-cycle directing, filming, DaVinci/Premiere post-production, institutional growth & national newsroom alumni (HUM News, PTV).",
+      stat: "Production Base",
+    },
+    na: {
+      title: "North America · USA & Canada Campaigns",
+      desc: "Meta Ads targeting, influencer partnerships, lifestyle IGC video editing & email conversion flows for North American consumers.",
+      stat: "Tier-1 Growth",
+    },
+    eu: {
+      title: "UK & Europe · Cross-Border Paid Social",
+      desc: "Localized ad creatives, multi-market Meta Business Suite testing & YouTube SEO optimized for UK and European audiences.",
+      stat: "EU & UK Reach",
+    },
+    mena: {
+      title: "Middle East & GCC · High-Engagement Reels",
+      desc: "Scroll-stopping short-form reels, brand identity visuals & high-affinity creator outreach across MENA markets.",
+      stat: "GCC Expansion",
+    },
+    apac: {
+      title: "Asia Pacific · Multi-Market Content Scaling",
+      desc: "Regionalized social calendars, influencer seeding & performance creative iteration tailored to diverse APAC niches.",
+      stat: "35+ Countries",
+    },
+    anz: {
+      title: "Australia & New Zealand · Lifestyle & Ecommerce",
+      desc: "Cozy aesthetic product storytelling, Instagram growth, creator IGC vaults & YouTube packaging for ANZ audiences.",
+      stat: "ANZ Lifestyle",
+    },
+  };
+
+  function setupGlobalMap() {
+    const card = document.getElementById("globalMapCard");
+    if (!card) return;
+    const titleEl = document.getElementById("mapRegionTitle");
+    const descEl = document.getElementById("mapRegionDesc");
+    const statEl = document.getElementById("mapRegionStat");
+
+    function selectRegion(key) {
+      const info = GLOBAL_REGIONS[key];
+      if (!info) return;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (statEl) statEl.textContent = info.stat;
+
+      card.querySelectorAll(".region-pill[data-region]").forEach((p) => {
+        const active = p.getAttribute("data-region") === key;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-selected", String(active));
+      });
+      card.querySelectorAll(".map-pin[data-region]").forEach((pin) => {
+        pin.classList.toggle("is-active", pin.getAttribute("data-region") === key);
+      });
+    }
+
+    card.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-region]");
+      if (target) selectRegion(target.getAttribute("data-region"));
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        const target = event.target.closest(".map-pin[data-region]");
+        if (target) {
+          event.preventDefault();
+          selectRegion(target.getAttribute("data-region"));
+        }
+      }
+    });
+  }
+
+  function setupColorGrader() {
+    const stage = document.getElementById("graderStage");
+    const range = document.getElementById("graderRange");
+    const presets = document.getElementById("graderPresets");
+    const beforeImg = document.getElementById("graderBeforeImg");
+    const afterImg = document.getElementById("graderAfterImg");
+    if (!stage || !range) return;
+
+    const updateSplit = (val) => {
+      stage.style.setProperty("--split", `${val}%`);
+    };
+    range.addEventListener("input", () => updateSplit(range.value));
+
+    if (presets && beforeImg && afterImg) {
+      presets.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-grade-src]");
+        if (!btn) return;
+        const src = btn.getAttribute("data-grade-src");
+        const alt = btn.getAttribute("data-grade-alt") || "";
+        beforeImg.setAttribute("src", src);
+        afterImg.setAttribute("src", src);
+        afterImg.setAttribute("alt", alt);
+        presets.querySelectorAll("[data-grade-src]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+      });
+    }
+  }
+
+  function setupRoiEstimator() {
+    const card = document.getElementById("roiEstimatorCard");
+    if (!card) return;
+    const range = document.getElementById("roiBudgetRange");
+    const display = document.getElementById("roiBudgetDisplay");
+    const tickMin = document.getElementById("roiTickMin");
+    const tickMid = document.getElementById("roiTickMid");
+    const tickMax = document.getElementById("roiTickMax");
+    const out1Label = document.getElementById("roiOut1Label");
+    const out1Val = document.getElementById("roiOut1Val");
+    const out2Label = document.getElementById("roiOut2Label");
+    const out2Val = document.getElementById("roiOut2Val");
+    const out3Val = document.getElementById("roiOut3Val");
+    const applyBtn = document.getElementById("roiApplyBtn");
+
+    let currency = "USD";
+    let goal = "views";
+
+    function fmtNum(n) {
+      if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+      if (n >= 1000) return `${Math.round(n / 1000)}K`;
+      return String(Math.round(n));
+    }
+
+    function recalc() {
+      const raw = Number(range.value);
+      const usdEquivalent = currency === "USD" ? raw : raw / 280;
+      display.textContent = currency === "USD" ? `$${raw.toLocaleString()} / mo` : `PKR ${raw.toLocaleString()} / mo`;
+
+      const viewsLow = Math.round(usdEquivalent * 360 * 1000) / 1000;
+      const viewsHigh = Math.round(usdEquivalent * 840 * 1000) / 1000;
+      const followsLow = Math.max(40, Math.round(usdEquivalent * 1.3));
+      const followsHigh = Math.max(90, Math.round(usdEquivalent * 2.8));
+      const leadsLow = Math.max(15, Math.round(usdEquivalent * 0.22));
+      const leadsHigh = Math.max(35, Math.round(usdEquivalent * 0.55));
+
+      if (goal === "views") {
+        out1Label.textContent = "Projected Video Views";
+        out1Val.textContent = `${fmtNum(viewsLow)} – ${fmtNum(viewsHigh)}`;
+        out2Label.textContent = "Est. Profile Follows";
+        out2Val.textContent = `+${followsLow.toLocaleString()} – ${followsHigh.toLocaleString()}`;
+      } else if (goal === "followers") {
+        out1Label.textContent = "Est. Profile Follows";
+        out1Val.textContent = `+${Math.round(followsLow * 1.25).toLocaleString()} – ${Math.round(followsHigh * 1.3).toLocaleString()}`;
+        out2Label.textContent = "Projected Reel Reach";
+        out2Val.textContent = `${fmtNum(viewsLow * 0.8)} – ${fmtNum(viewsHigh * 0.85)}`;
+      } else {
+        out1Label.textContent = "Est. Qualified Inquiries";
+        out1Val.textContent = `${leadsLow} – ${leadsHigh} / mo`;
+        out2Label.textContent = "Supporting Brand Views";
+        out2Val.textContent = `${fmtNum(viewsLow * 0.5)} – ${fmtNum(viewsHigh * 0.55)}`;
+      }
+
+      if (usdEquivalent < 350) out3Val.textContent = "6–8 Reels + 4 Ad Tests";
+      else if (usdEquivalent < 1200) out3Val.textContent = "10–14 Reels + 8 Ad Tests";
+      else out3Val.textContent = "16+ Reels + Full Funnel";
+    }
+
+    card.querySelectorAll(".currency-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-currency");
+        if (next === currency) return;
+        currency = next;
+        card.querySelectorAll(".currency-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        if (currency === "PKR") {
+          range.min = "6000";
+          range.max = "300000";
+          range.step = "2000";
+          range.value = "30000";
+          tickMin.textContent = "PKR 6K";
+          tickMid.textContent = "PKR 150K";
+          tickMax.textContent = "PKR 300K+";
+        } else {
+          range.min = "100";
+          range.max = "3000";
+          range.step = "50";
+          range.value = "500";
+          tickMin.textContent = "$100";
+          tickMid.textContent = "$1,500";
+          tickMax.textContent = "$3,000+";
+        }
+        recalc();
+      });
+    });
+
+    card.querySelectorAll("[data-goal]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        goal = pill.getAttribute("data-goal");
+        card.querySelectorAll("[data-goal]").forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle("is-active", active);
+          p.setAttribute("aria-selected", String(active));
+        });
+        recalc();
+      });
+    });
+
+    range.addEventListener("input", recalc);
+    recalc();
+
+    if (applyBtn) {
+      applyBtn.addEventListener("click", () => {
+        const goalName = goal === "views" ? "Brand Video Views" : goal === "followers" ? "Follower Growth" : "Leads & Inquiries";
+        prefillContactBrief(
+          "Paid Ads & Growth",
+          `Hi Azman, I used your Campaign Estimator:\n- Goal: ${goalName}\n- Monthly Budget: ${display.textContent}\n- Target Outcome: ${out1Val.textContent}\n\nLet's discuss launching this campaign!`
+        );
+      });
+    }
+  }
+
+  function prefillContactBrief(inquiryLabel, messageText) {
+    const chipsWrap = document.getElementById("inquiryChips");
+    const typeInput = document.getElementById("inquiryTypeInput");
+    const msgBox = document.getElementById("contactMessage");
+    const form = document.getElementById("contactForm");
+    if (chipsWrap && typeInput) {
+      chipsWrap.querySelectorAll(".inquiry-chip").forEach((c) => {
+        const match = c.getAttribute("data-inquiry") === inquiryLabel;
+        c.classList.toggle("is-selected", match);
+        c.setAttribute("aria-checked", String(match));
+      });
+      typeInput.value = inquiryLabel;
+    }
+    if (msgBox) {
+      msgBox.value = messageText;
+    }
+    if (form) {
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => document.getElementById("contactName")?.focus(), 450);
+    }
+    showToast("Campaign brief pre-filled below!");
+  }
+
+  /* ========================================================================
      SCROLL REVEAL, KPI COUNT-UP, PROGRESS BAR, NAV SPY & MOBILE BAR
      ======================================================================== */
   function setupScrollEffects() {
@@ -954,6 +1284,10 @@
     renderTools("all");
     setupToolsFilters();
     renderEducation();
+    setupLiveClock();
+    setupGlobalMap();
+    setupColorGrader();
+    setupRoiEstimator();
     setupModal();
     setupContactForm();
     setupCopyButtons();

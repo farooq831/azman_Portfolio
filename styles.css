@@ -534,6 +534,22 @@ button {
   transform: translateY(-1px);
 }
 
+.mini-copy-btn--audit {
+  background: rgba(197, 255, 65, 0.16);
+  border-color: rgba(21, 19, 18, 0.14);
+}
+
+.mini-copy-btn--audit:hover {
+  background: var(--accent-lime);
+  border-color: #151312;
+}
+
+.live-clock {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #c84b1a;
+}
+
 .profile-socials {
   position: relative;
   z-index: 1;
@@ -1212,6 +1228,45 @@ button {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.video-card__preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.video-card.is-previewing .video-card__preview {
+  opacity: 1;
+}
+
+.video-card__sound-hint {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(197, 255, 65, 0.92);
+  color: #151312;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.video-card.is-previewing .video-card__sound-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .video-card:hover .video-card__poster {
   transform: scale(1.06);
 }
@@ -1621,6 +1676,427 @@ button {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
+}
+
+.modal-swipe-hint {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   GLOBAL CAMPAIGN FOOTPRINT MAP (35+ COUNTRIES)
+   ========================================================================== */
+.text-coral {
+  color: var(--accent-coral);
+}
+
+.global-map-card,
+.grader-card,
+.roi-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, var(--surface-card) 75%);
+  border: 1px solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.global-map-card__head,
+.grader-card__head,
+.roi-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.global-map-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-coral);
+  margin-bottom: 4px;
+}
+
+.global-map-title,
+.grader-card__title,
+.roi-card__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.global-map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(197, 255, 65, 0.12);
+  border: 1px solid rgba(197, 255, 65, 0.28);
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.global-map-stage {
+  border-radius: 16px;
+  background: #12100f;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  padding: 6px;
+}
+
+.world-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin__dot {
+  fill: var(--accent-coral);
+  stroke: #151312;
+  stroke-width: 2;
+  transition: transform 0.25s ease, fill 0.25s ease;
+}
+
+.map-pin__dot--lime {
+  fill: var(--accent-lime);
+}
+
+.map-pin__pulse {
+  fill: rgba(244, 108, 56, 0.22);
+  animation: mapPulse 2.4s infinite ease-out;
+}
+
+.map-pin__pulse--lime {
+  fill: rgba(197, 255, 65, 0.22);
+}
+
+.map-pin.is-active .map-pin__dot {
+  stroke: #ffffff;
+  stroke-width: 2.4;
+}
+
+@keyframes mapPulse {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.global-map-regions,
+.grader-presets,
+.roi-goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.region-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--surface-border);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.region-pill:hover {
+  color: #ffffff;
+  border-color: rgba(244, 108, 56, 0.45);
+}
+
+.region-pill.is-active {
+  background: var(--accent-coral);
+  border-color: var(--accent-coral);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.global-map-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.global-map-hud__left strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.global-map-hud__left p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.global-map-hud__tag {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: var(--accent-lime-soft);
+  border: 1px solid rgba(197, 255, 65, 0.25);
+  color: var(--accent-lime);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   DAVINCI RESOLVE COLOR GRADING BEFORE / AFTER SLIDER
+   ========================================================================== */
+.grader-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d0c0b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.grader-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Simulate ungraded flat Log-C camera profile on Before side */
+.grader-img--before {
+  filter: saturate(0.28) contrast(0.76) brightness(1.06) sepia(0.08);
+}
+
+/* Crisp warm cinematic contrast on After side */
+.grader-img--after {
+  filter: saturate(1.16) contrast(1.1) brightness(1.01);
+}
+
+.grader-before-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split, 52%)) 0 0);
+  pointer-events: none;
+}
+
+.grader-label {
+  position: absolute;
+  bottom: 12px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(15, 14, 13, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #e7e5e4;
+  pointer-events: none;
+}
+
+.grader-label--left {
+  left: 12px;
+}
+
+.grader-label--right {
+  right: 12px;
+  color: var(--accent-lime);
+  border-color: rgba(197, 255, 65, 0.35);
+}
+
+.grader-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 52%);
+  width: 2px;
+  background: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.65);
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.grader-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grader-handle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.grader-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+  margin: 0;
+}
+
+/* ==========================================================================
+   INTERACTIVE CAMPAIGN ROI & REACH ESTIMATOR
+   ========================================================================== */
+.currency-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--surface-border);
+}
+
+.currency-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.currency-btn.is-active {
+  background: #ffffff;
+  color: #151312;
+}
+
+.roi-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.roi-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roi-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.roi-budget-readout {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-lime);
+}
+
+.roi-range {
+  width: 100%;
+  accent-color: var(--accent-coral);
+  cursor: pointer;
+  height: 6px;
+}
+
+.roi-slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.roi-outputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.roi-metric {
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roi-metric__label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.roi-metric__val {
+  font-family: var(--font-mono);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.roi-metric__val--lime {
+  color: var(--accent-lime);
+}
+
+.roi-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.roi-disclaimer {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  max-width: 380px;
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -2762,8 +3238,14 @@ button {
     flex-direction: column;
   }
 
-  .modal-stats {
+  .modal-stats,
+  .roi-outputs {
     grid-template-columns: 1fr;
+  }
+
+  .global-map-hud {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   /* Mobile Sticky Bottom Quick-Action Bar */
