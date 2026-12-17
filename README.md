@@ -5,7 +5,7 @@
 **Full-Stack Digital Marketing Specialist · Video Editor · Multimedia Content Creator**
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Site-F46C38?style=for-the-badge&logo=githubpages&logoColor=white)](https://farooq831.github.io/azman_Portfolio/)
-[![View CV](https://img.shields.io/badge/Resume-Printable_CV-151312?style=for-the-badge&logo=readthedocs&logoColor=C5FF41)](https://farooq831.github.io/azman_Portfolio/cv.html)
+[![Download CV](https://img.shields.io/badge/Resume-Download_Original_CV-151312?style=for-the-badge&logo=adobeacrobatreader&logoColor=C5FF41)](https://farooq831.github.io/azman_Portfolio/assets/Azman-Sikander-Khan-Niazi-CV.pdf)
 [![Instagram](https://img.shields.io/badge/@azman.niazi-Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/azman.niazi/)
 [![YouTube](https://img.shields.io/badge/@azmanniazi-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@azmanniazi)
 [![LinkedIn](https://img.shields.io/badge/Azman_Niazi-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/azman-niazi-3a5733222/)
@@ -34,8 +34,8 @@
 
 - **Editorial Two-Column Design**: High-contrast warm alabaster sticky profile card (`#FAF9F6`) paired with a deep obsidian charcoal canvas (`#151312`), signature coral (`#F46C38`), and electric lime (`#C5FF41`) accents.
 - **Intro & Featured Ad Spotlight**: Visual introduction card paired with instant playback of Azman's featured paid social ad reel.
-- **Verified Instagram & Meta Insights Proofs**: 4 real campaign achievement dashboards (`496.5K Views`, `+499 Net Followers / +54.7%`, `99,899 Single Reel Views & 300K/60K Campaign`, `187 Direct Follows from One Ad`) with full-resolution lightbox modals.
-- **15 Playable Video Reels & Motion Edits**: Web-optimized H.264/AAC MP4 reels across **NDI Lifestyle (AU Market)**, **SKANS Campus Storytelling**, and **Paid Ads & Motion Graphics**, complete with category filtering and a cinema modal player with `Prev / Next` keyboard navigation.
+- **Verified Instagram & Meta Insights Proofs**: 4 real campaign achievement dashboards (`496.5K Views`, `+499 Net Followers / +54.7%`, `99,899 Single Reel Views & 300K / 6K Monthly Budget`, `187 Direct Follows from One Ad`) with full-resolution lightbox modals.
+- **15 Playable Video Reels & Motion Edits**: Web-optimized H.264/AAC MP4 reels across **NDI Global (35+ Countries)**, **SKANS Campus Storytelling**, and **Paid Ads & Motion Graphics**, complete with category filtering and a cinema modal player with `Prev / Next` keyboard navigation.
 - **3-Tab Creative Gallery**:
   - **Strategy & Direction Decks (8 slides)** — Introduction, Creative Direction (`01/03–03/03`), and Marketing Strategy (`01/04–04/04`).
   - **Digital Designs (5 works)** — Admissions campaigns, High Achievers boards, seasonal tributes, and brand emblems.

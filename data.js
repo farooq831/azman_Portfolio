@@ -21,7 +21,7 @@ window.PORTFOLIO_DATA = {
     whatsappHref:
       "https://wa.me/923122800200?text=Hi%20Azman%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!",
     formEndpoint: "",
-    cvUrl: "cv.html",
+    cvUrl: "assets/Azman-Sikander-Khan-Niazi-CV.pdf",
     socials: [
       {
         id: "email",
@@ -62,8 +62,8 @@ window.PORTFOLIO_DATA = {
       "Visual storyteller, video producer, and performance marketer scaling brands through creative direction, paid social & search ads, influencer marketing, and AI-assisted content.",
     kpis: [
       { value: 1, prefix: "+", suffix: "", label: "Years of\nExperience" },
-      { value: 20, prefix: "+", suffix: "", label: "Paid Ads\nLaunched" },
-      { value: 15, prefix: "", suffix: "+", label: "Video Reels\n& Edits Live" },
+      { value: "Many", prefix: "", suffix: "", label: "International\nPaid Ads" },
+      { value: "100's of", prefix: "", suffix: "", label: "Video Reels\n& Edits" },
       { value: 496, prefix: "", suffix: "K+", label: "Peak Monthly\nVideo Views" },
     ],
     pillars: [
@@ -148,25 +148,25 @@ window.PORTFOLIO_DATA = {
       id: "meta-ads-scale",
       title: "Meta Ads & Viral Reel",
       metric: "99.9K Views",
-      metricSub: "Single 9s Reel · 300K/60K",
-      headline: "99,899 views on a single 9s reel · 300K views on PKR 60K Meta budget",
+      metricSub: "Single 9s Reel · 300K / 6K Monthly",
+      headline: "99,899 views on a single 9s reel · 300K views on PKR 6K monthly budget",
       context:
-        "Meta Ads Manager · 55,814 Reach, 1,511 Interactions, 1.2K Likes & 266 Shares on one 9-second creative; scaled across campaigns to 300K views on PKR 60K spend.",
+        "Meta Ads Manager · 55,814 Reach, 1,511 Interactions, 1.2K Likes & 266 Shares on one 9-second creative; scaled across campaigns to 300K views on a PKR 6K monthly budget.",
       platform: "Meta Ads Manager & Reels Insights",
       format: "High-ROI Paid Video",
       screenshot: "assets/media/achievements/meta-ads-99k.jpg",
       breakdown: {
         summary:
-          "Planned, edited, and managed high-efficiency Meta Ads video campaigns engineered for maximum qualified reach under lean budgets.",
+          "Planned, edited, and managed high-efficiency Meta Ads video campaigns engineered for maximum qualified reach under a lean PKR 6,000 monthly budget.",
         highlights: [
           "Single 9-second reel captured 99,899 views, 55,814 reach, 1,200+ likes, and 266 shares.",
-          "Scaled full campaign performance to 300,000+ views on a PKR 60,000 budget (~PKR 0.20 CPV).",
+          "Scaled full campaign performance to 300,000+ views on a PKR 6,000 monthly budget.",
           "Tested 3-second visual hooks and custom/lookalike audiences inside Meta Business Suite.",
         ],
         stats: [
           { label: "Single Reel Views", value: "99,899" },
-          { label: "Campaign Scale", value: "300K / 60K PKR" },
-          { label: "Shares & Likes", value: "266 / 1.2K" },
+          { label: "Monthly Budget", value: "PKR 6K / mo" },
+          { label: "Campaign Scale", value: "300K Views" },
         ],
       },
     },
@@ -218,17 +218,17 @@ window.PORTFOLIO_DATA = {
     {
       id: "ndi-reel-1",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Cozy Morning Pour — Floral Kettle Reel",
       duration: "0:22",
-      badge: "AU Market",
+      badge: "35+ Countries",
       featured: true,
       videoUrl: "assets/media/videos/ndi-reel-1.mp4",
       posterUrl: "assets/media/posters/ndi-reel-1.jpg",
       tools: ["Premiere Pro", "Color Grading", "Instagram Reels"],
       description:
-        "Warm aesthetic lifestyle reel crafted for Australian audiences—pairing cozy morning lighting, smooth pours, and delicate serif overlays to showcase floral kitchenware.",
+        "Warm aesthetic lifestyle reel crafted for international audiences across 35+ countries—pairing cozy morning lighting, smooth pours, and delicate serif overlays to showcase floral kitchenware.",
     },
     {
       id: "skans-back-to-school",
@@ -263,8 +263,8 @@ window.PORTFOLIO_DATA = {
     {
       id: "ndi-reel-2",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Candlelit Autumn Kitchen — IGC Product Reel",
       duration: "0:28",
       badge: "IGC Edit",
@@ -277,8 +277,8 @@ window.PORTFOLIO_DATA = {
     {
       id: "ndi-reel-3",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Warm Morning Ritual — Floral Toaster Story",
       duration: "0:46",
       badge: "Storytelling",
@@ -291,8 +291,8 @@ window.PORTFOLIO_DATA = {
     {
       id: "ndi-reel-4",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Moody Product Spotlight — Botanical Toaster",
       duration: "0:20",
       badge: "Product Ad",
@@ -305,8 +305,8 @@ window.PORTFOLIO_DATA = {
     {
       id: "ndi-reel-5",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Whimsical Tea Table — Editorial Montage",
       duration: "0:19",
       badge: "Aesthetic",
@@ -314,13 +314,13 @@ window.PORTFOLIO_DATA = {
       posterUrl: "assets/media/posters/ndi-reel-5.jpg",
       tools: ["CapCut", "Typography", "IG Reels"],
       description:
-        "Editorial slow-living montage with delicate hook copy tailored for high-affinity lifestyle audiences in Australia.",
+        "Editorial slow-living montage with delicate hook copy tailored for high-affinity lifestyle audiences across international markets.",
     },
     {
       id: "ndi-reel-6",
       category: "ndi",
-      categoryLabel: "NDI Lifestyle",
-      client: "New Dawn Innovations (AU)",
+      categoryLabel: "NDI Global",
+      client: "New Dawn Innovations",
       title: "Cozy Autumn Window — Atmospheric Brand Reel",
       duration: "0:14",
       badge: "Short Loop",
@@ -365,7 +365,8 @@ window.PORTFOLIO_DATA = {
       client: "SKANS School",
       title: "School Experiences vs. AI — Narrative Short",
       duration: "0:50",
-      badge: "Story Film",
+      badge: "Featured Reel",
+      featured: true,
       videoUrl: "assets/media/videos/skans-experiences-vs-ai.mp4",
       posterUrl: "assets/media/posters/skans-experiences-vs-ai.jpg",
       tools: ["Scriptwriting", "Storyboarding", "Premiere Pro"],
@@ -566,15 +567,15 @@ window.PORTFOLIO_DATA = {
       role: "Marketing Executive",
       period: "Dec 2026 – Present",
       current: true,
-      location: "Digital / Australian Market",
+      location: "International · 35+ Countries",
       summary:
-        "Leading influencer marketing, international social media growth, YouTube SEO, creative production, and segmented email marketing for Australian-targeted audiences.",
+        "Develop and execute international digital marketing strategies across 35+ countries, aligning campaigns with regional audiences, market requirements, and brand objectives.",
       bullets: [
-        "Spearhead influencer strategy, creator outreach, partnership coordination, and IGC content library management via Dropbox.",
-        "Manage social media channels tailored for Australian audiences (with primary focus on Instagram growth) and execute YouTube SEO across titles, descriptions, and thumbnails.",
-        "Design campaign visuals in Canva and manage end-to-end email marketing—list segmentation, personalization, and KPI performance tracking.",
+        "Plan and manage Meta advertising campaigns targeting multiple international markets, focusing on brand awareness, audience reach, engagement, and campaign performance.",
+        "Plan, develop, and execute email marketing campaigns to strengthen audience engagement, nurture leads, and support conversions.",
+        "Lead influencer outreach, initiate partnership discussions, negotiate potential collaborations, and manage ongoing communication to establish strategic brand partnerships.",
       ],
-      tags: ["Influencer Strategy", "Instagram (AU)", "YouTube SEO", "Email Marketing", "Canva"],
+      tags: ["35+ Countries", "International Meta Ads", "Influencer Partnerships", "Email Marketing", "YouTube SEO"],
     },
     {
       company: "SKANS School",

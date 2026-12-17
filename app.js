@@ -143,7 +143,10 @@
     const cvBtn = document.getElementById("downloadCvBtn");
     if (cvBtn && p.cvUrl) {
       cvBtn.setAttribute("href", p.cvUrl);
-      if (p.cvUrl.toLowerCase().endsWith(".pdf")) cvBtn.setAttribute("download", "");
+      if (p.cvUrl.toLowerCase().endsWith(".pdf")) {
+        cvBtn.setAttribute("download", "Azman-Sikander-Khan-Niazi-CV.pdf");
+        cvBtn.removeAttribute("target");
+      }
     }
 
     const socialsEl = document.getElementById("profileSocials");
@@ -165,14 +168,15 @@
     const kpiGrid = document.getElementById("kpiGrid");
     if (kpiGrid) {
       kpiGrid.innerHTML = DATA.hero.kpis
-        .map(
-          (kpi) => `
+        .map((kpi) => {
+          const isNumeric = typeof kpi.value === "number";
+          return `
           <div class="kpi-item">
-            <span class="kpi-value" data-target="${kpi.value}" data-prefix="${escapeHtml(kpi.prefix)}" data-suffix="${escapeHtml(kpi.suffix)}">${escapeHtml(kpi.prefix)}${kpi.value}${escapeHtml(kpi.suffix)}</span>
+            <span class="kpi-value" ${isNumeric ? `data-target="${kpi.value}"` : ""} data-prefix="${escapeHtml(kpi.prefix)}" data-suffix="${escapeHtml(kpi.suffix)}">${escapeHtml(kpi.prefix)}${escapeHtml(kpi.value)}${escapeHtml(kpi.suffix)}</span>
             <span class="kpi-label">${escapeHtml(kpi.label)}</span>
           </div>
-        `
-        )
+        `;
+        })
         .join("");
     }
 
@@ -235,7 +239,10 @@
     }
     const playFeaturedBtn = document.getElementById("playFeaturedReelBtn");
     if (playFeaturedBtn) {
-      playFeaturedBtn.addEventListener("click", () => openVideoModal(DATA.videos, 0));
+      playFeaturedBtn.addEventListener("click", () => {
+        const featuredIdx = DATA.videos.findIndex((v) => v.id === "skans-experiences-vs-ai");
+        openVideoModal(DATA.videos, featuredIdx >= 0 ? featuredIdx : 0);
+      });
     }
   }
 
@@ -869,7 +876,7 @@
           if (animated) return;
           if (entries.some((e) => e.isIntersecting)) {
             animated = true;
-            kpiGrid.querySelectorAll(".kpi-value").forEach((el) => {
+            kpiGrid.querySelectorAll(".kpi-value[data-target]").forEach((el) => {
               const target = Number(el.getAttribute("data-target"));
               const prefix = el.getAttribute("data-prefix") || "";
               const suffix = el.getAttribute("data-suffix") || "";
