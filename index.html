@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azman Niazi — Full-Stack Digital Marketing &amp; Creative Media Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Azman Sikander Khan Niazi — Video Editor, Digital Marketer &amp; Social Media Manager scaling brands through creative direction, video production, Meta &amp; Google Ads, influencer marketing, photography, and AI-assisted content."
+    />
+    <meta property="og:title" content="Azman Niazi — Digital Marketing &amp; Creative Media Portfolio" />
+    <meta
+      property="og:description"
+      content="Visual storyteller, video producer, and performance marketer scaling brands through creative direction, paid social &amp; search ads, influencer marketing, and AI-assisted content."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://farooq831.github.io/azman_Portfolio/" />
+    <meta property="og:image" content="https://farooq831.github.io/azman_Portfolio/assets/azman-portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://farooq831.github.io/azman_Portfolio/assets/azman-portrait.jpg" />
+    <meta name="theme-color" content="#151312" />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Typography: Plus Jakarta Sans + Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Subtle top scroll progress bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient editorial glow layers -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--coral"></div>
+      <div class="ambient-orb ambient-orb--lime"></div>
+    </div>
+
+    <!-- Floating Minimal Top Navigation Bar -->
+    <header class="floating-nav-wrap">
+      <nav class="floating-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-pill is-active" data-section="home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8" />
+          </svg>
+          <span class="nav-pill__label">Home</span>
+        </a>
+        <a href="#achievements" class="nav-pill" data-section="achievements" aria-label="Achievements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+            <path d="M4 22h16" />
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+          </svg>
+          <span class="nav-pill__label">Proof</span>
+        </a>
+        <a href="#reels" class="nav-pill" data-section="reels" aria-label="Video Reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="m10 8 6 4-6 4V8Z" />
+          </svg>
+          <span class="nav-pill__label">Reels</span>
+        </a>
+        <a href="#creative-studio" class="nav-pill" data-section="creative-studio" aria-label="Creative Gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m21 15-5-5L5 21" />
+          </svg>
+          <span class="nav-pill__label">Gallery</span>
+        </a>
+        <a href="#experience" class="nav-pill" data-section="experience" aria-label="Experience">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            <path d="M2 12h20" />
+          </svg>
+          <span class="nav-pill__label">Experience</span>
+        </a>
+        <a href="#tools" class="nav-pill" data-section="tools" aria-label="Tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
+          </svg>
+          <span class="nav-pill__label">Tools</span>
+        </a>
+        <a href="#contact" class="nav-pill nav-pill--cta" data-section="contact" aria-label="Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <span class="nav-pill__label">Contact</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Two-Column Portfolio Layout -->
+    <div class="portfolio-shell">
+      <!-- LEFT COLUMN: Sticky High-Contrast Profile Card -->
+      <aside class="profile-column" aria-label="Profile Summary">
+        <div class="profile-card" id="profileCard">
+          <svg class="profile-card__arc profile-card__arc--top" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+            <path d="M-10 10C48 14 96 42 134 114" stroke="#F46C38" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round" />
+          </svg>
+          <svg class="profile-card__arc profile-card__arc--mid" viewBox="0 0 140 90" fill="none" aria-hidden="true">
+            <path d="M-8 74C28 24 84 10 132 22" stroke="#F46C38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" />
+          </svg>
+
+          <!-- Original High-Res Portrait Frame -->
+          <div class="profile-portrait">
+            <img
+              src="assets/azman-portrait.jpg"
+              alt="Portrait of Azman Sikander Khan Niazi"
+              width="750"
+              height="1000"
+              loading="eager"
+            />
+            <span class="profile-portrait__tag">VIDEO · ADS · SOCIAL</span>
+          </div>
+
+          <div class="profile-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="profileAvailability">Available for Projects &amp; Roles</span>
+          </div>
+
+          <div class="profile-identity">
+            <h2 class="profile-name" id="profileName">Azman Niazi</h2>
+            <p class="profile-fullname" id="profileFullName">Azman Sikander Khan Niazi</p>
+            <p class="profile-role" id="profileRole">
+              Digital Marketing Specialist &amp; Multimedia Content Creator
+            </p>
+          </div>
+
+          <div class="profile-spark" aria-hidden="true">
+            <span class="profile-spark__line"></span>
+            <span class="profile-spark__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+            </span>
+            <span class="profile-spark__line"></span>
+          </div>
+
+          <p class="profile-bio" id="profileBio">
+            Content creator and digital marketer driving brand growth through high-impact visuals, Meta Business Suite, and Google Ads.
+          </p>
+
+          <div class="profile-meta">
+            <div class="profile-meta__row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span id="profileLocation">Rawalpindi, Pakistan</span>
+            </div>
+            <div class="profile-meta__row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span id="profileLanguages">English · Urdu · Pashto</span>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <div class="profile-actions__primary">
+              <a href="#contact" class="btn btn--coral">
+                <span>Hire Me</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <a href="cv.html" id="downloadCvBtn" class="btn btn--outline-dark" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>CV</span>
+              </a>
+            </div>
+            <div class="profile-actions__mini">
+              <button type="button" class="mini-copy-btn" data-copy="azman.niazi@gmail.com" data-copy-label="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+              <button type="button" class="mini-copy-btn" data-copy="0312-2800200" data-copy-label="Phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>0312-2800200</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-socials" id="profileSocials" aria-label="Social and Contact Channels"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Scrollable Editorial Content Canvas -->
+      <main class="content-column">
+        <!-- SECTION 1: HERO, KPIS, PILLARS & INTRO SPOTLIGHT -->
+        <section class="section hero-section" id="home">
+          <div class="hero-kicker">
+            <span class="hero-kicker__dot" aria-hidden="true"></span>
+            <span>Open to Full-Time, Freelance &amp; Brand Growth Collaborations</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title__white">Full-Stack Digital Marketing</span>
+            <span class="hero-title__muted">&amp; Creative Media Professional</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Visual storyteller, video producer, and performance marketer scaling brands through creative direction, paid social &amp; search ads, influencer marketing, and AI-assisted content.
+          </p>
+
+          <!-- KPI Strip -->
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <!-- Signature Dual Core Pillar Bento Cards -->
+          <div class="pillars-grid" id="pillarsGrid"></div>
+
+          <!-- Intro & Featured Reel Spotlight Strip -->
+          <div class="intro-spotlight reveal">
+            <button type="button" class="intro-spotlight__card" id="openIntroCardBtn" aria-label="Open Azman's visual introduction card">
+              <img src="assets/media/intro/introduction.jpg" alt="Azman Niazi Introduction Card" loading="lazy" />
+              <span class="intro-spotlight__badge">Visual Intro · Click to Zoom</span>
+            </button>
+            <div class="intro-spotlight__copy">
+              <span class="intro-eyebrow">INTRODUCTION &amp; SHOWREEL</span>
+              <h2 class="intro-spotlight__heading">Ideas into scroll-stopping stories &amp; measurable ROI.</h2>
+              <p class="intro-spotlight__text">
+                With a Media Sciences degree and hands-on experience across national newsrooms like <strong>HUM News</strong> and <strong>PTV</strong>, I bridge high-impact creative production in Premiere Pro &amp; DaVinci Resolve with performance growth across Meta Ads Manager, Google Ads, and YouTube SEO.
+              </p>
+              <div class="intro-spotlight__actions">
+                <button type="button" class="btn btn--coral" id="playFeaturedReelBtn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5" /></svg>
+                  <span>Watch Featured Ad Reel</span>
+                </button>
+                <a href="#reels" class="btn btn--ghost-light">Browse All 15 Videos</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: RECENT ACHIEVEMENTS & REAL PROOF SCREENSHOTS -->
+        <section class="section" id="achievements">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">RECENT</span>
+              <span class="section-heading__bottom">ACHIEVEMENTS</span>
+            </h2>
+            <p class="section-intro">
+              Verified Instagram Insights &amp; Meta Ads dashboards. Click any card to inspect the full-resolution proof screenshot and campaign breakdown.
+            </p>
+          </div>
+
+          <div class="achievements-list" id="achievementsList"></div>
+        </section>
+
+        <!-- SECTION 3: ALL 15 PLAYABLE VIDEO REELS & MOTION WORK -->
+        <section class="section" id="reels">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">VIDEO REELS</span>
+              <span class="section-heading__bottom">&amp; MOTION</span>
+            </h2>
+            <p class="section-intro">
+              15 real client reels, Australian lifestyle IGC edits, campus storytelling, studio interviews, and paid social motion creatives—click any card to play instantly with sound.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="videoFilters" role="tablist" aria-label="Filter video reels by category">
+            <button type="button" class="filter-chip is-active" data-video-filter="all" role="tab" aria-selected="true">All Videos (15)</button>
+            <button type="button" class="filter-chip" data-video-filter="ndi" role="tab" aria-selected="false">NDI Lifestyle (6)</button>
+            <button type="button" class="filter-chip" data-video-filter="skans" role="tab" aria-selected="false">SKANS Campus (6)</button>
+            <button type="button" class="filter-chip" data-video-filter="motion" role="tab" aria-selected="false">Paid Ads &amp; Motion (3)</button>
+          </div>
+
+          <div class="video-reels-grid" id="videoReelsGrid"></div>
+        </section>
+
+        <!-- SECTION 4: CREATIVE STUDIO — STRATEGY DECKS, DIGITAL DESIGNS & PHOTOGRAPHY -->
+        <section class="section" id="creative-studio">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">CREATIVE</span>
+              <span class="section-heading__bottom">GALLERY</span>
+            </h2>
+            <p class="section-intro">
+              Explore Azman's Creative Direction &amp; Marketing Strategy playbooks, Digital Design posters, and 14 on-site Photography shots—click any frame to open the full-screen lightbox.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="studioTabs" role="tablist" aria-label="Creative studio gallery tabs">
+            <button type="button" class="filter-chip is-active" data-studio-tab="strategy" role="tab" aria-selected="true">Strategy &amp; Direction (8)</button>
+            <button type="button" class="filter-chip" data-studio-tab="designs" role="tab" aria-selected="false">Digital Designs (5)</button>
+            <button type="button" class="filter-chip" data-studio-tab="photography" role="tab" aria-selected="false">Photography (14)</button>
+          </div>
+
+          <div id="studioStage" class="studio-stage"></div>
+        </section>
+
+        <!-- SECTION 5: EXPERIENCE TIMELINE -->
+        <section class="section" id="experience">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <h2 class="section-heading">
+                <span class="section-heading__top">1+ YEARS OF</span>
+                <span class="section-heading__bottom">EXPERIENCE</span>
+              </h2>
+              <p class="section-intro">
+                6 roles spanning international digital marketing, institutional video production, and Pakistan's top national newsrooms.
+              </p>
+            </div>
+            <button type="button" class="ghost-toggle-btn" id="toggleAllExpBtn">Expand All</button>
+          </div>
+
+          <div class="experience-list" id="experienceList"></div>
+        </section>
+
+        <!-- SECTION 6: PREMIUM TOOLS & CREATIVE STACK -->
+        <section class="section" id="tools">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">PREMIUM</span>
+              <span class="section-heading__bottom">TOOLS</span>
+            </h2>
+            <p class="section-intro">
+              Full creative, video editing, paid acquisition, and AI workflow toolkit powering fast turnarounds and measurable growth.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" id="toolsFilters" role="tablist" aria-label="Filter tools by category">
+            <button type="button" class="filter-chip is-active" data-tool-filter="all" role="tab" aria-selected="true">All Stack</button>
+            <button type="button" class="filter-chip" data-tool-filter="video" role="tab" aria-selected="false">Video &amp; Editing</button>
+            <button type="button" class="filter-chip" data-tool-filter="design" role="tab" aria-selected="false">Design &amp; Graphics</button>
+            <button type="button" class="filter-chip" data-tool-filter="ads" role="tab" aria-selected="false">Ads &amp; Analytics</button>
+            <button type="button" class="filter-chip" data-tool-filter="ai" role="tab" aria-selected="false">AI &amp; Workflow</button>
+          </div>
+
+          <div class="tools-grid" id="toolsGrid"></div>
+        </section>
+
+        <!-- SECTION 7: ACADEMIC EDUCATION -->
+        <section class="section" id="education">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">ACADEMIC</span>
+              <span class="section-heading__bottom">EDUCATION</span>
+            </h2>
+          </div>
+
+          <div class="education-list" id="educationList"></div>
+        </section>
+
+        <!-- SECTION 8: CONTACT & FOOTER -->
+        <section class="section contact-section" id="contact">
+          <div class="section-header reveal">
+            <h2 class="section-heading">
+              <span class="section-heading__top">LET'S WORK</span>
+              <span class="section-heading__bottom">TOGETHER</span>
+            </h2>
+            <p class="section-intro">
+              Looking for a video editor, paid social marketer, or full-stack social media manager? Drop a brief below or reach out directly.
+            </p>
+          </div>
+
+          <div class="direct-contact-grid reveal">
+            <div class="direct-card">
+              <div class="direct-card__meta">
+                <span class="direct-card__label">Direct Email</span>
+                <a href="mailto:azman.niazi@gmail.com" class="direct-card__value">azman.niazi@gmail.com</a>
+              </div>
+              <div class="direct-card__actions">
+                <button type="button" class="icon-chip-btn" data-copy="azman.niazi@gmail.com" data-copy-label="Email" aria-label="Copy Email">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <a href="mailto:azman.niazi@gmail.com" class="icon-chip-btn icon-chip-btn--accent" aria-label="Open Mail Client">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="direct-card">
+              <div class="direct-card__meta">
+                <span class="direct-card__label">Phone &amp; WhatsApp</span>
+                <a href="tel:+923122800200" class="direct-card__value">0312-2800200</a>
+              </div>
+              <div class="direct-card__actions">
+                <button type="button" class="icon-chip-btn" data-copy="0312-2800200" data-copy-label="Phone number" aria-label="Copy Phone Number">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <a
+                  href="https://wa.me/923122800200?text=Hi%20Azman%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="icon-chip-btn icon-chip-btn--lime"
+                  aria-label="Message on WhatsApp"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label">Inquiry Type</label>
+              <div class="inquiry-chips" id="inquiryChips" role="radiogroup" aria-label="Select Inquiry Type"></div>
+              <input type="hidden" name="inquiryType" id="inquiryTypeInput" value="Full-Time / Role" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName" class="form-label">Name</label>
+                <input type="text" id="contactName" name="name" class="form-input" placeholder="Your Name" required autocomplete="name" />
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Email</label>
+                <input type="email" id="contactEmail" name="email" class="form-input" placeholder="you@company.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" class="form-label">Project / Role Details</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                rows="5"
+                class="form-input form-textarea"
+                placeholder="Tell me about your brand, campaign goals, video editing needs, or open role..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn--coral btn--lg" id="submitBtn">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13" />
+                  <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                </svg>
+              </button>
+              <p class="form-note" id="formStatus" role="status" aria-live="polite">
+                Typically replies within 24 hours · Rawalpindi (PKT / Remote Worldwide)
+              </p>
+            </div>
+          </form>
+
+          <footer class="site-footer">
+            <div class="site-footer__left">
+              <span class="footer-monogram">AN</span>
+              <span>&copy; <span id="currentYear">2026</span> Azman Sikander Khan Niazi. Built for performance &amp; storytelling.</span>
+            </div>
+            <a href="#home" class="back-to-top" aria-label="Back to top">
+              <span>Top</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </a>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Sticky Bottom Quick-Action Bar (< 860px) -->
+    <div class="mobile-quick-bar" id="mobileQuickBar" aria-label="Quick Contact Actions">
+      <a
+        href="https://wa.me/923122800200?text=Hi%20Azman%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mqb-btn mqb-btn--whatsapp"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="tel:+923122800200" class="mqb-btn mqb-btn--call">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Call</span>
+      </a>
+      <a href="#contact" class="mqb-btn mqb-btn--hire">
+        <span>Hire Me</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Cinema Lightbox / Video Player / Achievement Breakdown Modal -->
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog" id="modalDialog" role="document">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

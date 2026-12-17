@@ -1,0 +1,11 @@
+# Keep raw unoptimized source files out of GitHub Pages deployment
+# (Optimized web-ready images & videos live cleanly inside assets/media/)
+Portfolio/
+portfolio/
+*.mp4
+!assets/media/videos/*.mp4
+*.docx
+.DS_Store
+Thumbs.db
+
+
